@@ -585,10 +585,13 @@ kbd {
 .doc-body dl:not(.doc-meta) > dt {
   width: fit-content;
   font-weight: 700;
+  line-height: var(--doc-leading-tight);
+  color: var(--doc-c-accent);
+  background-color: var(--doc-c-accent-weak);
   margin-top: var(--doc-space-3);
   break-after: avoid;
   position: relative;
-  padding-inline: var(--doc-space-3);
+  padding: var(--doc-space-1) var(--doc-space-3);
 }
 .doc-body dl:not(.doc-meta) > dt::before,
 .doc-body dl:not(.doc-meta) > dt::after {
@@ -1683,6 +1686,8 @@ code, kbd, samp, pre, .doc-body .math-inline code {
 
   .doc-body dl:not(.doc-meta) > dt {
     --doc-c-accent: currentColor;
+    color: inherit;
+    background-color: transparent;
   }
 
   .doc-layout { display: block; }
