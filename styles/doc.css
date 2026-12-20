@@ -94,6 +94,7 @@
   --doc-radius-md: 8px;
   --doc-radius-lg: 12px;
   --doc-rule: 1px;
+  --doc-term-rule: 2px;
 
   /* --- 色: 面 --- */
   --doc-c-bg: #ffffff;
@@ -553,14 +554,31 @@ kbd {
   padding-left: 0;
 }
 .doc-body dl:not(.doc-meta) > dt {
+  width: fit-content;
   font-weight: 700;
   margin-top: var(--doc-space-3);
+  break-after: avoid;
+  position: relative;
+  padding-inline: var(--doc-space-3);
+}
+.doc-body dl:not(.doc-meta) > dt::before,
+.doc-body dl:not(.doc-meta) > dt::after {
+  content: "";
+  position: absolute;
+  inset-block: var(--doc-space-1);
+  width: var(--doc-space-1);
+  border-block: var(--doc-term-rule) solid var(--doc-c-accent);
+}
+.doc-body dl:not(.doc-meta) > dt::before {
+  left: 0;
+  border-left: var(--doc-term-rule) solid var(--doc-c-accent);
+}
+.doc-body dl:not(.doc-meta) > dt::after {
+  right: 0;
+  border-right: var(--doc-term-rule) solid var(--doc-c-accent);
 }
 .doc-body dl:not(.doc-meta) > dd {
-  margin: var(--doc-space-1) 0 0 0;
-  padding-left: var(--doc-space-4);
-  border-left: 2px solid var(--doc-c-border);
-  color: var(--doc-c-text-muted);
+  margin: var(--doc-space-1) 0 0 var(--doc-space-4);
 }
 
 /* 引用 */
@@ -1633,6 +1651,10 @@ code, kbd, samp, pre, .doc-body .math-inline code {
   .doc-review-table-row,
   .heading-anchor,
   .doc-skip-link { display: none !important; }
+
+  .doc-body dl:not(.doc-meta) > dt {
+    --doc-c-accent: currentColor;
+  }
 
   .doc-layout { display: block; }
   .doc-main { padding: 0; }
